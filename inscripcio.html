@@ -11,7 +11,8 @@
 
 <body>
     <header>
-        <img src="img/logotip_redo.png" alt="Logotip de la prediada. Estelada amb referencies al que es defensa durant l'event.">
+        <img src="img/logotip_redo.png"
+            alt="Logotip de la prediada. Estelada amb referencies al que es defensa durant l'event.">
         <h1>Prediada de mallorca 2026</h1>
         <p>Un poble en lluita per una terra de tothom!</p>
         <nav>
@@ -23,9 +24,25 @@
     </header>
 
 
-
     <main>
+        <form action="https://httpbin.org/get">
 
+            <fieldset>
+
+                <legend>Dades personals</legend>
+                <label for="nom">Nom i llinatges:</label>
+                <input type="text" name="nom" id="nom" required>
+
+                <label for="correu">Correu electronic:</label>
+                <input type="email" name="correu" id="correu" required>
+            </fieldset>
+
+
+            <p>
+                <button type="reset">Netejar formulari</button>
+                <button type="submit">Enviar</button>
+            </p>
+        </form>
     </main>
 
     <footer>
