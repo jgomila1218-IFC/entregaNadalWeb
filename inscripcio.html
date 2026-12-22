@@ -25,7 +25,7 @@
 
 
     <main>
-        <form action="https://httpbin.org/get">
+        <form action="https://httpbin.org/post">
 
             <fieldset>
 
@@ -35,14 +35,62 @@
 
                 <label for="correu">Correu electronic:</label>
                 <input type="email" name="correu" id="correu" required>
+
+                <label for="telefon">Nombre de telefon:</label>
+                <input type="tel" name="telefon" id="telefon">
             </fieldset>
 
+            <fieldset>
+                <legend>Dades d'inscripció</legend>
+
+                <label for="activitat">Activitat:</label>
+                <select name="activitat" id="activitat">
+                    <option value="excursio_ornitologica">Excursió ornitologica amb Balma albalat</option>
+                    <option value="prediada_juvenil">Prediada Juvenil</option>
+                    <option value="lectura_manifest">Lectura del manifest</option>
+                    <option value="assamblea_oberta">Assemblea oberta i sopar popular</option>
+                </select>
+
+                <br>
+
+                <p>Quedes al sopar popular?</p>
+                <input type="radio" name="sopar_popular" id="si" value="si">
+                <label for="si">Si.</label>
+                <input type="radio" name="sopar_popular" id="no" value="no" checked>
+                <label for="no">No.</label>
+                <input type="radio" name="sopar_popular" id="menjar_propi" value="menjar_de_casa">
+                <label for="menjar_propi">Si, dure el meu propi menjar.</label>
+
+                <br>
+
+                <label for="num_persones">Cuantes de persones sereu?</label>
+                <input type="number" name="num_persones" id="num_persones">
+
+                <br>
+
+                <label for="comentari">Tens cualque comentari?</label>
+                <input type="textarea" name="comentari" id="comentari" placeholder="La web esta molt ben feta! =]">
+            </fieldset>
 
             <p>
                 <button type="reset">Netejar formulari</button>
                 <button type="submit">Enviar</button>
             </p>
         </form>
+        <h2>Com arribar?</h2>
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3079.971595513633!2d3.1476610999999934!3d39.469970400000015!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12964d002fb7d8d9%3A0xfb3e66a21c2e4b17!2sEs%204%20Cantons!5e0!3m2!1sca!2ses!4v1797975123443!5m2!1sca!2ses"
+            width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin">
+        </iframe>
+        <p>Es 4 cantons, Felanitx</p>
+        <br>
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6708.224089290458!2d2.6440957583824263!3d39.56559952316324!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1297924f3cb81e5b%3A0x567af742045723d6!2sParc%20de%20la%20Mar%2C%20Centre%2C%20Palma%2C%20Illes%20Balears!5e0!3m2!1sca!2ses!4v1797950384133!5m2!1sca!2ses"
+            width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin">
+        </iframe>
+        <p>Parc de la mar, Palma</p>
     </main>
 
     <footer>
