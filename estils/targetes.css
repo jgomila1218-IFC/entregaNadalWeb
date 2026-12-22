@@ -1,0 +1,94 @@
+/* Full TARGETES: banda de color a dalt i cada article dins una targeta.
+   Full d'estil donat per al lliurament "Un HTML, quatre webs". No s'ha de modificar.
+   S'enllaça al <head> amb una sola línia:
+     <link rel="stylesheet" href="estils/targetes.css">
+   Només dona estil a etiquetes (header, nav, article, table...), sense classes.
+   Si l'HTML està ben marcat, la pàgina es veu bé; el que està mal marcat surt en vermell. */
+
+:root {
+  --fons: #FFFFFF; --text: #1E2A38; --color1: #1F6F8B; --color2: #E07A2E; --suau: #EEF2F6; --clar: #7FDBFF;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; line-height: 1.55; }
+h1, h2, h3 { overflow-wrap: break-word; }
+img, video { max-width: 100%; height: auto; display: block; }
+iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #E5E3DF; margin: 16px 0; }
+audio { display: block; width: 100%; margin: 12px 0; }
+figure { margin: 16px 0; }
+table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+th, td { padding: 8px 12px; text-align: left; vertical-align: top; }
+form { margin: 16px 0; }
+fieldset { margin: 0 0 18px; }
+label { display: block; margin: 10px 0 4px; font-weight: bold; }
+input, select, textarea { display: block; width: 100%; padding: 8px 10px; font: inherit; }
+input[type="radio"], input[type="checkbox"] { display: inline-block; width: auto; margin: 0 6px 0 0; }
+input[type="radio"] + label, input[type="checkbox"] + label { display: inline-block; margin: 6px 16px 6px 0; font-weight: normal; }
+textarea { min-height: 110px; }
+button { font: inherit; cursor: pointer; padding: 10px 22px; border: 0; }
+nav ul { list-style: none; margin: 0; padding: 0; }
+nav li { display: inline-block; }
+
+body { background: var(--suau, #EEF2F6); color: var(--text, #1E2A38); font-family: 'Segoe UI', Arial, sans-serif; font-size: 17px; }
+header { background: var(--color1, #1F6F8B); color: #FFFFFF; padding: 22px 32px 0; }
+header img { height: 60px; width: auto; background: #FFFFFF; border-radius: 50%; padding: 6px; }
+header h1 { margin: 10px 0 4px; font-size: 38px; color: #FFFFFF; }
+header p { margin: 0 0 12px; opacity: 0.9; }
+nav { padding: 12px 0 16px; }
+nav a { display: inline-block; margin: 4px 8px 4px 0; padding: 7px 18px; border-radius: 22px; background: rgba(255,255,255,0.18); color: #FFFFFF; text-decoration: none; font-weight: 600; }
+nav a:hover { background: #FFFFFF; color: var(--color1, #1F6F8B); }
+main { max-width: 1120px; margin: 0 auto; padding: 16px 24px 32px; }
+h1, h2, h3 { color: var(--color1, #1F6F8B); }
+h2 { font-size: 28px; margin: 36px 0 12px; }
+main > section { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; align-items: start; }
+main > section > :not(article):not(aside):not(figure) { grid-column: 1 / -1; }
+main > section > h2 { margin-bottom: 0; }
+article, aside, main > section > figure, form, table { background: #FFFFFF; border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+article { padding: 0 20px 14px; overflow: hidden; }
+article > figure:first-child, article > img:first-child { margin: 0 -20px 8px; }
+article h3 { margin: 14px 0 6px; }
+aside { padding: 2px 20px 14px; background: var(--color2, #E07A2E); color: #FFFFFF; }
+aside h2, aside h3, aside a { color: #FFFFFF; }
+main > section > figure { margin: 0; padding: 10px; }
+figure img { border-radius: 10px; width: 100%; }
+figcaption { font-size: 14px; color: #667788; padding: 8px 4px 2px; }
+a { color: var(--color1, #1F6F8B); font-weight: 600; }
+table { overflow: hidden; }
+caption { font-weight: bold; color: var(--color1, #1F6F8B); text-align: left; padding: 8px 4px; }
+thead th, table:not(:has(thead)) tr:first-child > th { background: var(--color1, #1F6F8B); color: #FFFFFF; }
+tbody tr:nth-child(even) { background: var(--suau, #EEF2F6); }
+form { padding: 20px 24px; }
+fieldset { border: 2px solid var(--suau, #EEF2F6); border-radius: 12px; padding: 8px 20px 16px; }
+legend { color: var(--color1, #1F6F8B); font-weight: bold; padding: 0 8px; }
+input, select, textarea { border: 1px solid #C9D3DE; border-radius: 8px; background: #FFFFFF; }
+button { background: var(--color2, #E07A2E); color: #FFFFFF; border-radius: 22px; font-weight: bold; }
+button:hover { filter: brightness(0.9); }
+footer { background: var(--text, #1E2A38); color: #FFFFFF; padding: 20px 32px; text-align: center; font-size: 15px; }
+footer a { color: #FFFFFF; }
+
+/* Revisió: el que no hauria de ser a la pàgina surt marcat en vermell.
+   div, atributs class i style, taula sense caption, figura sense figcaption,
+   imatge sense alt, iframe sense title, camp sense id o label sense for. */
+div, [class], [style], p:empty,
+table:not(:has(> caption)), figure:not(:has(> figcaption)),
+img:not([alt]), iframe:not([title]), label:not([for]),
+input:not([id]):not([type="submit"]):not([type="reset"]):not([type="hidden"]),
+select:not([id]), textarea:not([id]) {
+  outline: 3px dashed #D7263D !important;
+  outline-offset: 3px;
+}
+div::before {
+  content: "div: quina etiqueta amb significat hi aniria?";
+  display: block; font: bold 13px/1.4 Arial, sans-serif;
+  color: #FFFFFF; background: #D7263D; padding: 2px 8px; margin-bottom: 4px;
+}
+[style]:not(div)::after {
+  content: " (atribut style)";
+  font: bold 13px Arial, sans-serif; color: #D7263D;
+}
+
+@media (max-width: 700px) {
+  nav li { display: block; }
+  main section { grid-template-columns: 1fr !important; }
+  aside { float: none !important; width: auto !important; }
+}
